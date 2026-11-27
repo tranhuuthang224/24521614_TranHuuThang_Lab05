@@ -1,0 +1,29 @@
+# Project: UIT-S3T #JusticeForHimassTanVuu Telemetry & Real-Time Appeal System
+# Standard: W3C WebMCP 2026 & Agentic Web Discoverability
+
+## Purpose
+Dual-interface evidence archive, 60fps handcam POV reels platform, and multi-room real-time appeal workspace supporting both human users (WCAG 2.2 AA) and browser AI copilots.
+
+## Verified API Endpoints
+- GET /api/v2/reels
+  Returns paginated/sorted 60fps handcam telemetry reels (fps, verticalRecoilDeg, syncOffsetMs, endorsements).
+- PATCH /api/v2/reels/:id/endorse
+  Atomically increments reel petition endorsements using MongoDB $inc.
+- GET /api/v2/chat/:roomId/messages
+  Retrieves chronological messages for rooms ("appeal-hub", "tactical-room").
+- POST /api/v2/chat/:roomId/messages
+  Persists a verified support message (requires Authorization: Bearer Firebase ID token).
+
+## Registered Browser WebMCP Tools (navigator.modelContext)
+- searchEvidenceClips [readOnlyHint: true]
+  Parameters: { player?: string, stage?: string }
+  Behavior: Autonomous read-only query across FPS and handcam telemetry evidence clips.
+- sendSupportMessage [readOnlyHint: false]
+  Parameters: { roomId: string, messageContent: string, authorTag?: string }
+  Behavior: Mutating tool; MUST await client.requestUserInteraction() human confirmation before POST.
+
+## Safety & Governance Policies
+- Mutation Restriction: All state-mutating WebMCP tools enforce explicit Human-in-the-Loop consent via client.requestUserInteraction().
+- Read Autonomous: Read-only tools execute autonomously within rate limits (100 req/min).
+- Input Sanitization: Untrusted chat payloads are validated with Zod and stripped of script/control sequences.
+- Zero Silent Writes: Canceled consent prompts throw an explicit user cancellation error with zero backend mutations.

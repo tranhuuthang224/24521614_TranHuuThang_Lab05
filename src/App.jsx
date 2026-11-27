@@ -3,6 +3,7 @@ import { AppProvider } from './context/AppProvider.jsx';
 import ThemeToggle from './components/ThemeToggle.jsx';
 import EvidenceGrid from './components/EvidenceGrid.jsx';
 import ReelsFeed from './components/ReelsFeed.jsx';
+import ChatWorkspace from './components/ChatWorkspace.jsx';
 import styles from './App.module.css';
 
 export function AppShell() {
@@ -42,6 +43,14 @@ export function AppShell() {
               >
                 60fps Reels (Ex 1.1–1.2)
               </NavLink>
+              <NavLink
+                to="/chat"
+                className={({ isActive }) =>
+                  `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
+                }
+              >
+                Real-Time &amp; WebMCP (Ex 2.1–3.2)
+              </NavLink>
             </nav>
             <ThemeToggle />
           </div>
@@ -53,6 +62,7 @@ export function AppShell() {
           <Route path="/" element={<Navigate to="/evidence" replace />} />
           <Route path="/evidence" element={<EvidenceGrid />} />
           <Route path="/reels" element={<ReelsFeed />} />
+          <Route path="/chat" element={<ChatWorkspace />} />
           <Route
             path="*"
             element={
@@ -73,7 +83,7 @@ export function AppShell() {
           University of Information Technology (UIT - VNUHCM) • Smart Software System Team (S3T)
         </p>
         <p className={styles.footerSpec}>
-          Branch ex2 (Sprint 2): 100dvh Scroll-Snap Reels • IntersectionObserver • Express 5 + Mongoose 8 Atomic $inc
+          Branch ex3 (Sprint 3): Leak-Free WebSockets • Firebase v10+ Auth Guard • Change Streams • W3C WebMCP Consent Gate
         </p>
       </footer>
     </div>
