@@ -8,11 +8,11 @@
 ---
 
 ## Branch `ex1` — Sprint 1: Pure Reducer, Split Context & Derived Pagination (Ex 0.1 & 0.2)
-- [ ] **Task 1.0:** Repository governance (`project-rules.md`, `TASK_DECOMPOSITION.md`, `AI_FAILURE_AUDIT.md`, `.env.example`, `.gitignore`).
-- [ ] **Task 1.1 (Ex 0.1):** Pure `appReducer(state, action)` and Split Context (`AppStateContext`, `AppDispatchContext`) in `src/context/AppProvider.jsx` with `dataset.theme` DOM synchronization.
-- [ ] **Task 1.2 (Ex 0.1):** Dispatch-only `ThemeToggle.jsx` proving zero re-renders on pagination or filter updates.
-- [ ] **Task 1.3 (Ex 0.2):** Zero-effect `EvidenceGrid.jsx` computing `filtered`, `totalPages`, and `visibleItems` synchronously via `useMemo` with stable `key={clip._id}` and `AbortController`-safe loading.
-- [ ] **Task 1.4 (Ex 0.2 / Sprint 1):** Responsive `@container` layout, `min-height: 100dvh`, `44x44px` touch targets, and `#JusticeForHimassTanVuu` Evidence Dashboard shell (`scripts/verify-ex1.js`).
+- [x] **Task 1.0:** Repository governance (`project-rules.md`, `TASK_DECOMPOSITION.md`, `AI_FAILURE_AUDIT.md`, `.env.example`, `.gitignore`).
+- [x] **Task 1.1 (Ex 0.1):** Pure `appReducer(state, action)` and Split Context (`AppStateContext`, `AppDispatchContext`) in `src/context/AppProvider.jsx` with `dataset.theme` DOM synchronization.
+- [x] **Task 1.2 (Ex 0.1):** Dispatch-only `ThemeToggle.jsx` proving zero re-renders on pagination or filter updates.
+- [x] **Task 1.3 (Ex 0.2):** Zero-effect `EvidenceGrid.jsx` computing `filtered`, `totalPages`, and `visibleItems` synchronously via `useMemo` with stable `key={clip._id}` and `AbortController`-safe loading.
+- [x] **Task 1.4 (Ex 0.2 / Sprint 1):** Responsive `@container` layout, `min-height: 100dvh`, `44x44px` touch targets, and `#JusticeForHimassTanVuu` Evidence Dashboard shell (`scripts/verify-ex1.js`).
 
 ## Branch `ex2` — Sprint 2: 60fps Reels & Express 5 + Mongoose 8 Atomic `$inc` (Ex 1.1 & 1.2)
 - [ ] **Task 2.1 (Ex 1.1):** Vertical `100dvh` reels container with `scroll-snap-type: y mandatory`, `object-fit: cover`, and `IntersectionObserver({ threshold: 0.75 })` guarded `video.play().catch()` + offscreen `.pause()`.
