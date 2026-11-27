@@ -15,10 +15,10 @@
 - [x] **Task 1.4 (Ex 0.2 / Sprint 1):** Responsive `@container` layout, `min-height: 100dvh`, `44x44px` touch targets, and `#JusticeForHimassTanVuu` Evidence Dashboard shell (`scripts/verify-ex1.js`).
 
 ## Branch `ex2` — Sprint 2: 60fps Reels & Express 5 + Mongoose 8 Atomic `$inc` (Ex 1.1 & 1.2)
-- [ ] **Task 2.1 (Ex 1.1):** Vertical `100dvh` reels container with `scroll-snap-type: y mandatory`, `object-fit: cover`, and `IntersectionObserver({ threshold: 0.75 })` guarded `video.play().catch()` + offscreen `.pause()`.
-- [ ] **Task 2.2 (Ex 1.1):** Zero-dependency GPU-accelerated `@keyframes marquee` telemetry ticker (`translate3d`) with `@media (prefers-reduced-motion: reduce)` and visible pause control.
-- [ ] **Task 2.3 (Ex 1.2):** Mongoose 8 `EvidenceReel` schema (`endorsements: Number`, `{ timestamps: true }`, compound index) and Express 5 `PATCH /api/v2/reels/:id/endorse` using atomic `{ $inc: { endorsements: 1 } }`.
-- [ ] **Task 2.4 (Sprint 2):** Wire `ReelCard.jsx` to backend atomic `$inc` endpoint + concurrency stress test (`scripts/verify-ex2.js`).
+- [x] **Task 2.1 (Ex 1.1):** Vertical `100dvh` reels container with `scroll-snap-type: y mandatory`, `object-fit: cover`, and `IntersectionObserver({ threshold: 0.75 })` guarded `video.play().catch()` + offscreen `.pause()`.
+- [x] **Task 2.2 (Ex 1.1):** Zero-dependency GPU-accelerated `@keyframes marquee` telemetry ticker (`translate3d`) with `@media (prefers-reduced-motion: reduce)` and visible pause control.
+- [x] **Task 2.3 (Ex 1.2):** Mongoose 8 `EvidenceReel` schema (`endorsements: Number`, `{ timestamps: true }`, compound index) and Express 5 `PATCH /api/v2/reels/:id/endorse` using atomic `{ $inc: { endorsements: 1 } }`.
+- [x] **Task 2.4 (Sprint 2):** Wire `ReelCard.jsx` to backend atomic `$inc` endpoint + concurrency stress test (`scripts/verify-ex2.js`).
 
 ## Branch `ex3` — Sprint 3: Leak-Free Real-Time Sync, Firebase v10+ & Agentic WebMCP (Ex 2.1, 2.2, 3.1, 3.2)
 - [ ] **Task 3.1 (Ex 2.1):** Leak-free `useRealtimeRoom.js` with `[roomId, dispatch]` dependencies, `VITE_PUSHER_KEY` env loading, and `unbind_all()` / `unsubscribe()` / `disconnect()` teardown.

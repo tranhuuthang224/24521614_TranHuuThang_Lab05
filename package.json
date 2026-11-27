@@ -5,11 +5,17 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "server": "node server/index.js",
     "build": "vite build",
     "preview": "vite preview",
-    "test:verify": "node scripts/verify-ex1.js"
+    "test:verify:ex1": "node scripts/verify-ex1.js",
+    "test:verify:ex2": "node scripts/verify-ex2.js",
+    "test:verify": "node scripts/verify-ex1.js && node scripts/verify-ex2.js"
   },
   "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.1.0",
+    "mongoose": "^8.9.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-router": "^7.1.0"
