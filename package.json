@@ -10,15 +10,23 @@
     "preview": "vite preview",
     "test:verify:ex1": "node scripts/verify-ex1.js",
     "test:verify:ex2": "node scripts/verify-ex2.js",
-    "test:verify": "node scripts/verify-ex1.js && node scripts/verify-ex2.js"
+    "test:verify:ex3": "node scripts/verify-ex3.js",
+    "test:verify": "node scripts/verify-ex1.js && node scripts/verify-ex2.js && node scripts/verify-ex3.js"
   },
   "dependencies": {
     "cors": "^2.8.6",
     "express": "^5.1.0",
+    "firebase": "^11.4.0",
+    "firebase-admin": "^13.2.0",
+    "lucide-react": "^0.475.0",
     "mongoose": "^8.9.0",
+    "pusher": "^5.2.0",
+    "pusher-js": "^8.4.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "react-router": "^7.1.0"
+    "react-router": "^7.1.0",
+    "ws": "^8.18.1",
+    "zod": "^3.24.2"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",

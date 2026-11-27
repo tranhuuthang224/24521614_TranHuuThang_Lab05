@@ -21,8 +21,8 @@
 - [x] **Task 2.4 (Sprint 2):** Wire `ReelCard.jsx` to backend atomic `$inc` endpoint + concurrency stress test (`scripts/verify-ex2.js`).
 
 ## Branch `ex3` — Sprint 3: Leak-Free Real-Time Sync, Firebase v10+ & Agentic WebMCP (Ex 2.1, 2.2, 3.1, 3.2)
-- [ ] **Task 3.1 (Ex 2.1):** Leak-free `useRealtimeRoom.js` with `[roomId, dispatch]` dependencies, `VITE_PUSHER_KEY` env loading, and `unbind_all()` / `unsubscribe()` / `disconnect()` teardown.
-- [ ] **Task 3.2 (Ex 2.1):** Modern Firebase v10+ Modular SDK auth (`src/lib/firebase.js`: `initializeApp`, `getAuth`, `GoogleAuthProvider`, `signInWithPopup`).
-- [ ] **Task 3.3 (Ex 2.2):** Normalized `Message` schema, resilient MongoDB Change Streams (`server/changeStream.js`), and `verifyFirebaseToken` Express 5 middleware (HTTP 401 guard).
-- [ ] **Task 3.4 (Ex 3.1 & 3.2):** W3C WebMCP hooks (`useEvidenceMcp.js` for read-only `searchEvidenceClips`, `useWebMcpChatTools.js` for mutating `sendSupportMessage` with mandatory `client.requestUserInteraction()` consent gate & `unregisterTool()` cleanup).
-- [ ] **Task 3.5 (Ex 3.2 & Sprint 3):** `/public/llms.txt`, `/public/robots.txt`, `lucide-react` polish, `@container` 600px adaptive drawer (`aria-expanded`), WCAG 2.2 AA (`aria-live="polite"`, `>= 44x44px`, `>= 4.5:1`), and full verification (`scripts/verify-ex3.js`).
+- [x] **Task 3.1 (Ex 2.1):** Leak-free `useRealtimeRoom.js` with `[roomId, dispatch]` dependencies, `VITE_PUSHER_KEY` env loading, and `unbind_all()` / `unsubscribe()` / `disconnect()` teardown.
+- [x] **Task 3.2 (Ex 2.1):** Modern Firebase v10+ Modular SDK auth (`src/lib/firebase.js`: `initializeApp`, `getAuth`, `GoogleAuthProvider`, `signInWithPopup`).
+- [x] **Task 3.3 (Ex 2.2):** Normalized `Message` schema, resilient MongoDB Change Streams (`server/changeStream.js`), and `verifyFirebaseToken` Express 5 middleware (HTTP 401 guard).
+- [x] **Task 3.4 (Ex 3.1 & 3.2):** W3C WebMCP hooks (`useEvidenceMcp.js` for read-only `searchEvidenceClips`, `useWebMcpChatTools.js` for mutating `sendSupportMessage` with mandatory `client.requestUserInteraction()` consent gate & `unregisterTool()` cleanup).
+- [x] **Task 3.5 (Ex 3.2 & Sprint 3):** `/public/llms.txt`, `/public/robots.txt`, `lucide-react` polish, `@container` 600px adaptive drawer (`aria-expanded`), WCAG 2.2 AA (`aria-live="polite"`, `>= 44x44px`, `>= 4.5:1`), and full verification (`scripts/verify-ex3.js`).
