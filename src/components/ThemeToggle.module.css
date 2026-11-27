@@ -1,0 +1,37 @@
+.toggleBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.toggleBtn:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent);
+}
+
+.darkOnly,
+.lightOnly {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+:global(:root[data-theme='light']) .darkOnly {
+  display: none;
+}
+
+:global(:root:not([data-theme='light'])) .lightOnly {
+  display: none;
+}
