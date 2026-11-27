@@ -1,0 +1,181 @@
+.evidenceContainer {
+  container-type: inline-size;
+  container-name: evidenceGrid;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.controlsHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+  border-radius: 0.875rem;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.headingGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.sprintBadge {
+  align-self: flex-start;
+  padding: 0.2rem 0.6rem;
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--badge-primary-bg);
+  color: var(--badge-primary-text);
+  border: 1px solid var(--badge-primary-border);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: clamp(1.2rem, 1rem + 1vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.sectionSubtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.filterGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filterBtn,
+.pageBtn,
+.resetBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 0.95rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.filterBtn:hover:not(:disabled),
+.pageBtn:hover:not(:disabled),
+.resetBtn:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent);
+}
+
+.filterBtnActive,
+.pageBtnActive {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.filterBtnActive:hover:not(:disabled),
+.pageBtnActive:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.pageBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.searchField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1 1 240px;
+  max-width: 340px;
+}
+
+.searchLabel {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.searchInput {
+  min-height: 44px;
+  padding: 0.5rem 0.85rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-input);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.statusSummary {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Container-driven grid: replaces rigid 800px layout (React 7 fix) */
+.gridLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+@container evidenceGrid (min-width: 560px) {
+  .gridLayout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container evidenceGrid (min-width: 900px) {
+  .gridLayout {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.emptyState {
+  padding: 2.5rem 1.5rem;
+  border-radius: 0.75rem;
+  border: 1px dashed var(--border-strong);
+  background: var(--surface-card);
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+}
+
+.pageNumbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
