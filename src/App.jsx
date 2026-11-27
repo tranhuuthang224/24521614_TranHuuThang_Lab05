@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, NavLink, Navigate } from 'react-router';
 import { AppProvider } from './context/AppProvider.jsx';
 import ThemeToggle from './components/ThemeToggle.jsx';
 import EvidenceGrid from './components/EvidenceGrid.jsx';
+import ReelsFeed from './components/ReelsFeed.jsx';
 import styles from './App.module.css';
 
 export function AppShell() {
@@ -33,6 +34,14 @@ export function AppShell() {
               >
                 Evidence Archive (Ex 0.1–0.2)
               </NavLink>
+              <NavLink
+                to="/reels"
+                className={({ isActive }) =>
+                  `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
+                }
+              >
+                60fps Reels (Ex 1.1–1.2)
+              </NavLink>
             </nav>
             <ThemeToggle />
           </div>
@@ -43,6 +52,7 @@ export function AppShell() {
         <Routes>
           <Route path="/" element={<Navigate to="/evidence" replace />} />
           <Route path="/evidence" element={<EvidenceGrid />} />
+          <Route path="/reels" element={<ReelsFeed />} />
           <Route
             path="*"
             element={
@@ -63,7 +73,7 @@ export function AppShell() {
           University of Information Technology (UIT - VNUHCM) • Smart Software System Team (S3T)
         </p>
         <p className={styles.footerSpec}>
-          Branch ex1 (Sprint 1): Pure useReducer • Split Context • Zero-Effect Derived Pagination • @container Queries
+          Branch ex2 (Sprint 2): 100dvh Scroll-Snap Reels • IntersectionObserver • Express 5 + Mongoose 8 Atomic $inc
         </p>
       </footer>
     </div>
