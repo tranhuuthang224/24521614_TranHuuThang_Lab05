@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import express from 'express';
 import { z } from 'zod';
-import Message from '../models/Message.js';
+import Message, { ALLOWED_CHAT_ROOMS } from '../models/Message.js';
 import {
   issueDevSessionToken,
   verifyFirebaseToken,
@@ -94,6 +94,9 @@ export function createChatRouter({
   // GET /api/v2/chat/:roomId/messages
   router.get('/api/v2/chat/:roomId/messages', async (req, res) => {
     const { roomId } = req.params;
+    if (!ALLOWED_CHAT_ROOMS.includes(roomId)) {
+      return res.status(400).json({ error: 'Invalid chat room identifier' });
+    }
 
     if (getIsMongoConnected()) {
       const list = await Message.find({ roomId })
@@ -116,6 +119,11 @@ export function createChatRouter({
     '/api/v2/chat/:roomId/messages',
     verifyFirebaseToken,
     async (req, res) => {
+      const { roomId } = req.params;
+      if (!ALLOWED_CHAT_ROOMS.includes(roomId)) {
+        return res.status(400).json({ error: 'Invalid chat room identifier' });
+      }
+
       const parsed = chatPayloadSchema.safeParse(req.body);
       if (!parsed.success) {
         return res.status(400).json({
@@ -123,7 +131,6 @@ export function createChatRouter({
         });
       }
 
-      const { roomId } = req.params;
       const cleanText = sanitizeText(parsed.data.text);
       if (!cleanText) {
         return res.status(400).json({ error: 'Message text cannot be empty' });

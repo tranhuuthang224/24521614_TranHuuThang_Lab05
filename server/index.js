@@ -1,10 +1,13 @@
 import fs from 'node:fs';
 import http from 'node:http';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import mongoose from 'mongoose';
 import { WebSocketServer } from 'ws';
 import EvidenceReel from './models/EvidenceReel.js';
+import { ALLOWED_CHAT_ROOMS } from './models/Message.js';
 import { SEED_REELS } from './data/seedReels.js';
 import { createReelsRouter } from './routes/reels.js';
 import { createChatRouter } from './routes/chat.js';
@@ -15,22 +18,95 @@ if (fs.existsSync('.env') && typeof process.loadEnvFile === 'function') {
   process.loadEnvFile('.env');
 }
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const distDir = path.resolve(__dirname, '..', 'dist');
+
 export function createAppServer() {
   const app = express();
-  const CORS_ORIGIN = process.env.CORS_ORIGIN || 'http://localhost:5173';
+  const configuredOrigins = (
+    process.env.CORS_ORIGIN ||
+    'http://localhost:5173,http://localhost:5000,http://127.0.0.1:5173,http://127.0.0.1:5000'
+  )
+    .split(',')
+    .map((o) => o.trim())
+    .filter(Boolean);
+  const allowedOriginSet = new Set(configuredOrigins);
 
-  app.use(cors({ origin: CORS_ORIGIN }));
-  app.use(express.json());
+  // Companion HTTP Security Headers (Prevent MIME sniffing, clickjacking & referrer leaks)
+  app.use((req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader(
+      'Permissions-Policy',
+      'camera=(), geolocation=(), microphone=()'
+    );
+    next();
+  });
+
+  app.use(
+    cors({
+      origin(origin, callback) {
+        if (!origin || allowedOriginSet.has(origin)) {
+          return callback(null, true);
+        }
+        return callback(new Error('Not allowed by CORS'));
+      },
+    })
+  );
+  app.use(express.json({ limit: '32kb' }));
 
   let isMongoConnected = false;
 
   const httpServer = http.createServer(app);
-  const wss = new WebSocketServer({ server: httpServer, path: '/ws' });
+  // Use noServer: true so WebSocket upgrade checks Origin before completing handshake (CSWSH defense)
+  const wss = new WebSocketServer({ noServer: true });
   const roomSockets = new Map();
+
+  httpServer.on('upgrade', (req, socket, head) => {
+    socket.on('error', () => {});
+
+    const reqUrl = new URL(req.url || '/', 'http://localhost');
+    if (reqUrl.pathname !== '/ws') {
+      socket.end(
+        'HTTP/1.1 404 Not Found\r\nConnection: close\r\nContent-Length: 0\r\n\r\n'
+      );
+      return;
+    }
+
+    // Never accept auth secrets/tokens leaked in WebSocket URL query strings
+    if (reqUrl.searchParams.has('token')) {
+      socket.end(
+        'HTTP/1.1 400 Bad Request\r\nConnection: close\r\nContent-Length: 0\r\n\r\n'
+      );
+      return;
+    }
+
+    const origin = req.headers.origin;
+    const hostOriginHttp = req.headers.host ? `http://${req.headers.host}` : '';
+    const hostOriginHttps = req.headers.host ? `https://${req.headers.host}` : '';
+    const isSameHost =
+      origin && (origin === hostOriginHttp || origin === hostOriginHttps);
+
+    if (origin && !allowedOriginSet.has(origin) && !isSameHost) {
+      socket.end(
+        'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nContent-Length: 0\r\n\r\n'
+      );
+      return;
+    }
+
+    wss.handleUpgrade(req, socket, head, (ws) => {
+      wss.emit('connection', ws, req);
+    });
+  });
 
   wss.on('connection', (ws, req) => {
     const reqUrl = new URL(req.url || '/ws', 'http://localhost');
-    const roomId = reqUrl.searchParams.get('room') || 'appeal-hub';
+    const requestedRoom = reqUrl.searchParams.get('room') || 'appeal-hub';
+    const roomId = ALLOWED_CHAT_ROOMS.includes(requestedRoom)
+      ? requestedRoom
+      : 'appeal-hub';
 
     if (!roomSockets.has(roomId)) {
       roomSockets.set(roomId, new Set());
@@ -131,11 +207,23 @@ export function createAppServer() {
       mongoConnected: isMongoConnected,
       changeStreamActive: changeStreamManager.isChangeStreamActive(),
       wsConnections: wss.clients.size,
+      rooms: ALLOWED_CHAT_ROOMS,
       timestamp: new Date().toISOString(),
     });
   });
 
+  // Production SPA static bundle serving when dist/ is built
+  if (fs.existsSync(path.join(distDir, 'index.html'))) {
+    app.use(express.static(distDir));
+    app.get(/^\/(?!api\/|ws).*/, (req, res) => {
+      res.sendFile(path.join(distDir, 'index.html'));
+    });
+  }
+
   app.use((err, req, res, next) => {
+    if (err.message === 'Not allowed by CORS') {
+      return res.status(403).json({ error: 'CORS origin denied' });
+    }
     console.error('[Express 5 Error]', err);
     if (err.name === 'CastError' || err.name === 'ValidationError') {
       return res.status(400).json({ error: err.message });

@@ -1,11 +1,14 @@
 import mongoose from 'mongoose';
 
+export const ALLOWED_CHAT_ROOMS = ['appeal-hub', 'tactical-room'];
+
 const messageSchema = new mongoose.Schema(
   {
     roomId: {
       type: String,
       required: true,
       trim: true,
+      enum: ALLOWED_CHAT_ROOMS,
       index: true,
     },
     senderUid: {
