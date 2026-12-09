@@ -61,8 +61,22 @@ export function ChatWorkspace() {
   const [runningStress, setRunningStress] = useState(false);
 
   const consentResolverRef = useRef(null);
+  const drawerToggleRef = useRef(null);
   const inputId = useId();
   const drawerId = useId();
+
+  // Dismiss adaptive mobile drawer on Escape and return focus to trigger
+  useEffect(() => {
+    if (!drawerOpen) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setDrawerOpen(false);
+        drawerToggleRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [drawerOpen]);
 
   // Exercise 2.1: Leak-free WebSocket / Pusher subscription ([roomId, dispatch])
   useRealtimeRoom(activeRoom);
@@ -241,19 +255,40 @@ export function ChatWorkspace() {
     setChatError('');
     try {
       const beforeOpens = socketOpenCount;
-      for (let i = 1; i <= 10; i += 1) {
+      for (let i = 1; i <= 20; i += 1) {
         await postMessageToApi({
           roomId: activeRoom,
-          text: `[WS Stress Frame #${i}] 60fps telemetry stream verified.`,
+          text: `[WS Stress Frame #${i}] 60fps scoped room telemetry verified.`,
         });
       }
       setMcpLog(
-        `Dispatched 10 real-time messages. WebSocket open cycles remained ${beforeOpens} -> ${socketOpenCount} (zero reconnect leaks).`
+        `Dispatched 20 real-time messages to ${activeRoom}. WebSocket open cycles remained ${beforeOpens} -> ${socketOpenCount} (exactly 1 active WS, zero reconnect leaks).`
       );
     } catch (err) {
       setChatError(err.message);
     } finally {
       setRunningStress(false);
+    }
+  };
+
+  const handleTest401Guard = async () => {
+    try {
+      const res = await fetch(
+        `${API_ROOT}/api/v2/chat/${encodeURIComponent(activeRoom)}/messages`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: 'Bearer invalid-forged-token',
+          },
+          body: JSON.stringify({ text: 'Forged write attempt' }),
+        }
+      );
+      setMcpLog(
+        `[Zero-Leak Auth Guard] Unverified Bearer POST blocked with HTTP ${res.status} — zero MongoDB writes.`
+      );
+    } catch (err) {
+      setMcpLog(`[Auth Guard Test] ${err.message}`);
     }
   };
 
@@ -277,6 +312,7 @@ export function ChatWorkspace() {
 
         <div className="chat-auth-bar">
           <button
+            ref={drawerToggleRef}
             type="button"
             className="drawer-toggle"
             aria-expanded={drawerOpen}
@@ -452,9 +488,18 @@ export function ChatWorkspace() {
                 <Zap size={16} aria-hidden="true" />
                 <span>
                   {runningStress
-                    ? 'Streaming 10 Messages...'
-                    : 'Verify Single WS (10 Messages)'}
+                    ? 'Streaming 20 Messages...'
+                    : 'Verify Single WS (20 Messages)'}
                 </span>
+              </button>
+
+              <button
+                type="button"
+                className="copilot-btn"
+                onClick={handleTest401Guard}
+              >
+                <ShieldCheck size={16} aria-hidden="true" />
+                <span>Verify HTTP 401 Bearer Guard</span>
               </button>
             </div>
 

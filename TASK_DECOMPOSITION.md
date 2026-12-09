@@ -42,3 +42,11 @@
 - [x] **Task HW2.2:** Strict Zod `inputSchema` validation, prompt-injection sanitization, and mandatory `client.requestUserInteraction()` Human-in-the-Loop consent gate (zero silent mutations).
 - [x] **Task HW2.3:** Machine-readable `/public/llms.txt` directory and AI crawler `/public/robots.txt` policies.
 - [x] **Task HW2.4:** Dual-interface 2-column `AgentCopilotWorkspace.jsx` (`/copilot`) + `POST /api/v2/appeals` staging endpoint (`scripts/verify-hw2.js`).
+
+---
+
+## Branch `hw3` — Homework 3: Multi-Room Real-Time Chat & Production Deploy (Slides 21 & 32)
+- [x] **Task HW3.1:** Dual-room real-time architecture (`appeal-hub`: `#JusticeForHimassTanVuu` & `tactical-room`: `Hen Ho Nhung Khong Yeu`) with strict room-scoped message isolation across 20+ messages on 1 persistent WebSocket.
+- [x] **Task HW3.2:** CSWSH `Origin`-validated WebSocket handshake (`noServer: true`), query-token leak prevention, companion HTTP security headers, and `verifyFirebaseToken` HTTP 401 Zero-Leak Boundary.
+- [x] **Task HW3.3:** Responsive `@container chatWorkspace (max-width: 600px)` adaptive drawer (`aria-expanded`, Escape dismissal), `>= 44x44px` targets, `#161F30` / `#F8FAFC` contrast.
+- [x] **Task HW3.4:** Single-port production SPA static bundle serving in `server/index.js`, `render.yaml` deployment blueprint, complete `AI_FAILURE_AUDIT.md`, and full verification (`scripts/verify-hw3.js`).
