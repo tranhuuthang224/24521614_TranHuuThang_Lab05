@@ -3,6 +3,7 @@ import { AppProvider } from './context/AppProvider.jsx';
 import ThemeToggle from './components/ThemeToggle.jsx';
 import EvidenceGrid from './components/EvidenceGrid.jsx';
 import ReelsFeed from './components/ReelsFeed.jsx';
+import AgentCopilotWorkspace from './components/AgentCopilotWorkspace.jsx';
 import ChatWorkspace from './components/ChatWorkspace.jsx';
 import styles from './App.module.css';
 
@@ -33,7 +34,7 @@ export function AppShell() {
                   `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
                 }
               >
-                Evidence Archive (Ex 0.1–0.2)
+                Evidence (Ex 0)
               </NavLink>
               <NavLink
                 to="/reels"
@@ -41,7 +42,15 @@ export function AppShell() {
                   `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
                 }
               >
-                60fps Reels &amp; HUD (Ex 1 / HW1)
+                60fps Reels &amp; HUD (HW1)
+              </NavLink>
+              <NavLink
+                to="/copilot"
+                className={({ isActive }) =>
+                  `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
+                }
+              >
+                WebMCP Copilot (HW2)
               </NavLink>
               <NavLink
                 to="/chat"
@@ -49,7 +58,7 @@ export function AppShell() {
                   `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
                 }
               >
-                Real-Time &amp; WebMCP (Ex 2.1–3.2)
+                Multi-Room Chat (HW3)
               </NavLink>
             </nav>
             <ThemeToggle />
@@ -62,6 +71,7 @@ export function AppShell() {
           <Route path="/" element={<Navigate to="/evidence" replace />} />
           <Route path="/evidence" element={<EvidenceGrid />} />
           <Route path="/reels" element={<ReelsFeed />} />
+          <Route path="/copilot" element={<AgentCopilotWorkspace />} />
           <Route path="/chat" element={<ChatWorkspace />} />
           <Route
             path="*"
@@ -83,7 +93,7 @@ export function AppShell() {
           University of Information Technology (UIT - VNUHCM) • Smart Software System Team (S3T)
         </p>
         <p className={styles.footerSpec}>
-          Branch ex3 (Sprint 3): Leak-Free WebSockets • Firebase v10+ Auth Guard • Change Streams • W3C WebMCP Consent Gate
+          Lab 05 Full-Stack: Split Context • 60fps Telemetry HUD &amp; Idempotent $inc • W3C WebMCP Copilot • Leak-Free Multi-Room Chat
         </p>
       </footer>
     </div>

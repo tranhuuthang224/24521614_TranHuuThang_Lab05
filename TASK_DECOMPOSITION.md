@@ -34,3 +34,11 @@
 - [x] **Task HW1.2:** Zero-effect derived filtering across player tags (`Himass` / `TanVuu`), tournament stages, and server zones with `AbortController`.
 - [x] **Task HW1.3:** Mongoose 8 `AppealSignature.js` with `{ reelId: 1, voterHash: 1 }` compound unique index + SHA-256 fingerprint.
 - [x] **Task HW1.4:** Express 5 idempotent `PATCH /api/v2/reels/:id/endorse` & `POST /api/v2/reels/:id/signatures` returning HTTP `409 Conflict` on duplicate signatures + `GET /api/v2/reels/:id/telemetry` (`scripts/verify-hw1.js`).
+
+---
+
+## Branch `hw2` — Homework 2: Agentic WebMCP Evidence & Chat Copilot (Slides 20 & 31)
+- [x] **Task HW2.1:** `src/agent/webmcpRegistry.js` registering `queryEvidenceTelemetry` (`readOnlyHint: true`), `compareBanTimeline` (`readOnlyHint: true`), and `draftCommunityAppeal` (`readOnlyHint: false`) with 100 req/min rate limiting & clean `unregisterTool` teardown.
+- [x] **Task HW2.2:** Strict Zod `inputSchema` validation, prompt-injection sanitization, and mandatory `client.requestUserInteraction()` Human-in-the-Loop consent gate (zero silent mutations).
+- [x] **Task HW2.3:** Machine-readable `/public/llms.txt` directory and AI crawler `/public/robots.txt` policies.
+- [x] **Task HW2.4:** Dual-interface 2-column `AgentCopilotWorkspace.jsx` (`/copilot`) + `POST /api/v2/appeals` staging endpoint (`scripts/verify-hw2.js`).

@@ -17,6 +17,7 @@ export function ConsentDialog({ pendingRequest, onApprove, onDeny }) {
       dialog.showModal();
     } else if (!pendingRequest && dialog.open) {
       dialog.close();
+      dialog.returnValue = '';
     }
   }, [pendingRequest]);
 
@@ -25,6 +26,9 @@ export function ConsentDialog({ pendingRequest, onApprove, onDeny }) {
       ref={dialogRef}
       className="consent-dialog"
       aria-labelledby="consent-dialog-title"
+      onClose={(e) => {
+        e.currentTarget.returnValue = '';
+      }}
       onCancel={(e) => {
         e.preventDefault();
         onDeny();
@@ -33,9 +37,9 @@ export function ConsentDialog({ pendingRequest, onApprove, onDeny }) {
       <div className="consent-dialog-body">
         <header className="consent-dialog-header">
           <ShieldAlert size={22} aria-hidden="true" />
-          <h3 id="consent-dialog-title">
+          <h1 id="consent-dialog-title" className="consent-dialog-heading">
             WebMCP Human-in-the-Loop Consent Required
-          </h3>
+          </h1>
         </header>
 
         <p className="consent-warning">

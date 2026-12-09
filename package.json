@@ -13,7 +13,8 @@
     "test:verify:ex2": "node scripts/verify-ex2.js",
     "test:verify:ex3": "node scripts/verify-ex3.js",
     "test:verify:hw1": "node scripts/verify-hw1.js",
-    "test:verify": "node scripts/verify-ex1.js && node scripts/verify-ex2.js && node scripts/verify-ex3.js && node scripts/verify-hw1.js"
+    "test:verify:hw2": "node scripts/verify-hw2.js",
+    "test:verify": "node scripts/verify-ex1.js && node scripts/verify-ex2.js && node scripts/verify-ex3.js && node scripts/verify-hw1.js && node scripts/verify-hw2.js"
   },
   "dependencies": {
     "cors": "^2.8.6",

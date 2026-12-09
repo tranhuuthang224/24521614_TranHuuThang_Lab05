@@ -393,9 +393,11 @@
   color: #fbbf24;
 }
 
-.consent-dialog-header h3 {
+.consent-dialog-header h1,
+.consent-dialog-heading {
   margin: 0;
   font-size: 1.05rem;
+  font-weight: 800;
   color: #f8fafc;
 }
 
