@@ -41,7 +41,7 @@ export function AppShell() {
                   `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
                 }
               >
-                60fps Reels (Ex 1.1–1.2)
+                60fps Reels &amp; HUD (Ex 1 / HW1)
               </NavLink>
               <NavLink
                 to="/chat"

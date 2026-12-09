@@ -1,11 +1,18 @@
 import { memo, useEffect, useRef, useState } from 'react';
+import RecoilTelemetryHud from './RecoilTelemetryHud.jsx';
 import '../styles/Reels.css';
 
 /**
- * Exercise 1.1: 60fps Vertical ReelCard with IntersectionObserver auto-play/pause,
- * guarded video.play().catch(), zero-dependency CSS marquee, and WCAG 2.2 AA buttons.
+ * Exercise 1.1 & Homework 1: 60fps Vertical ReelCard with IntersectionObserver,
+ * guarded video.play().catch(), RecoilTelemetryHud overlay, CSS marquee, and WCAG 2.2 AA buttons.
  */
-function ReelCardInner({ reel, onEndorse, isEndorsing }) {
+function ReelCardInner({
+  reel,
+  zone = 'SEA-SG',
+  hasSigned = false,
+  onEndorse,
+  isEndorsing,
+}) {
   const containerRef = useRef(null);
   const videoRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -40,7 +47,6 @@ function ReelCardInner({ reel, onEndorse, isEndorsing }) {
       ctx.fillStyle = gradient;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Subtle telemetry grid
       ctx.strokeStyle = 'rgba(56, 189, 248, 0.12)';
       ctx.lineWidth = 1;
       for (let x = 0; x <= canvas.width; x += 45) {
@@ -56,9 +62,8 @@ function ReelCardInner({ reel, onEndorse, isEndorsing }) {
         ctx.stroke();
       }
 
-      // Simulated handcam reticle & manual recoil compensation trace
       const cx = canvas.width / 2 + Math.sin(frame * 0.045) * 42;
-      const cy = canvas.height * 0.42 + Math.cos(frame * 0.06) * 28;
+      const cy = canvas.height * 0.44 + Math.cos(frame * 0.06) * 28;
 
       ctx.strokeStyle = '#38bdf8';
       ctx.lineWidth = 2.5;
@@ -73,13 +78,12 @@ function ReelCardInner({ reel, onEndorse, isEndorsing }) {
       ctx.lineTo(cx, cy + 64);
       ctx.stroke();
 
-      // Waveform recoil curve
-      ctx.strokeStyle = '#34d399';
+      ctx.strokeStyle = reel.fps >= 59.4 ? '#34d399' : reel.fps >= 55 ? '#fbbf24' : '#f87171';
       ctx.lineWidth = 2;
       ctx.beginPath();
       for (let x = 36; x <= canvas.width - 36; x += 8) {
         const y =
-          canvas.height * 0.62 +
+          canvas.height * 0.64 +
           Math.sin(x * 0.03 + frame * 0.08) * 18 +
           Math.cos(x * 0.015 - frame * 0.05) * 10;
         if (x === 36) ctx.moveTo(x, y);
@@ -87,18 +91,17 @@ function ReelCardInner({ reel, onEndorse, isEndorsing }) {
       }
       ctx.stroke();
 
-      // On-canvas 60fps handcam stamp
       ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
-      ctx.fillRect(28, 120, 260, 74);
+      ctx.fillRect(28, 210, 290, 74);
       ctx.fillStyle = '#f8fafc';
       ctx.font = 'bold 20px monospace';
-      ctx.fillText(`${reel.player.toUpperCase()} HANDCAM POV`, 44, 152);
+      ctx.fillText(`${reel.player.toUpperCase()} HANDCAM POV`, 44, 242);
       ctx.fillStyle = '#34d399';
       ctx.font = '16px monospace';
       ctx.fillText(
         `FRAME #${String(frame).padStart(5, '0')} @ ${reel.fps.toFixed(1)} FPS`,
         44,
-        180
+        270
       );
 
       rafId = window.requestAnimationFrame(drawFrame);
@@ -193,13 +196,14 @@ function ReelCardInner({ reel, onEndorse, isEndorsing }) {
       <div className="reel-scrim" aria-hidden="true" />
 
       <div className="reel-top-hud">
-        <span className="reel-pill">
-          {reel.player} &bull; {reel.stage}
-        </span>
-        <span className="reel-live-hud">
-          {reel.fps.toFixed(1)} FPS | {reel.verticalRecoilDeg.toFixed(1)}&deg; |{' '}
-          {reel.syncOffsetMs}ms
-        </span>
+        <div className="reel-top-bar">
+          <span className="reel-pill">
+            {reel.player} &bull; {reel.stage}
+          </span>
+          <span className="reel-pill">Packet Loss: {reel.packetLossPct ?? 0}%</span>
+        </div>
+
+        <RecoilTelemetryHud telemetry={reel} zone={zone} />
       </div>
 
       <div className="reel-bottom-overlay">
@@ -237,12 +241,15 @@ function ReelCardInner({ reel, onEndorse, isEndorsing }) {
             <button
               type="button"
               className="reel-action-btn reel-endorse-btn"
+              aria-pressed={hasSigned}
               disabled={isEndorsing}
               onClick={() => onEndorse(reel._id)}
               aria-label={`Endorse petition for ${reel.title}`}
             >
               <span>{isEndorsing ? '...' : 'Endorse'}</span>
-              <span>({reel.endorsements})</span>
+              <span aria-hidden="true">
+                {hasSigned ? `SIGNED (${reel.endorsements})` : `(${reel.endorsements})`}
+              </span>
             </button>
           </div>
         </div>

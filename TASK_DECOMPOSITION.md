@@ -26,3 +26,11 @@
 - [x] **Task 3.3 (Ex 2.2):** Normalized `Message` schema, resilient MongoDB Change Streams (`server/changeStream.js`), and `verifyFirebaseToken` Express 5 middleware (HTTP 401 guard).
 - [x] **Task 3.4 (Ex 3.1 & 3.2):** W3C WebMCP hooks (`useEvidenceMcp.js` for read-only `searchEvidenceClips`, `useWebMcpChatTools.js` for mutating `sendSupportMessage` with mandatory `client.requestUserInteraction()` consent gate & `unregisterTool()` cleanup).
 - [x] **Task 3.5 (Ex 3.2 & Sprint 3):** `/public/llms.txt`, `/public/robots.txt`, `lucide-react` polish, `@container` 600px adaptive drawer (`aria-expanded`), WCAG 2.2 AA (`aria-live="polite"`, `>= 44x44px`, `>= 4.5:1`), and full verification (`scripts/verify-ex3.js`).
+
+---
+
+## Branch `hw1` — Homework 1: #JusticeForHimassTanVuu Telemetry Reels Platform (Slides 19 & 30)
+- [x] **Task HW1.1:** `RecoilTelemetryHud.jsx` derived 60fps overlay (`fps`, `verticalRecoilDeg`, `syncOffsetMs`, `NOMINAL`/`MARGINAL`/`DESYNC` badges, `calcZoneDelta` via `useMemo`).
+- [x] **Task HW1.2:** Zero-effect derived filtering across player tags (`Himass` / `TanVuu`), tournament stages, and server zones with `AbortController`.
+- [x] **Task HW1.3:** Mongoose 8 `AppealSignature.js` with `{ reelId: 1, voterHash: 1 }` compound unique index + SHA-256 fingerprint.
+- [x] **Task HW1.4:** Express 5 idempotent `PATCH /api/v2/reels/:id/endorse` & `POST /api/v2/reels/:id/signatures` returning HTTP `409 Conflict` on duplicate signatures + `GET /api/v2/reels/:id/telemetry` (`scripts/verify-hw1.js`).
