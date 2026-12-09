@@ -8,6 +8,7 @@ import EvidenceReel from './models/EvidenceReel.js';
 import { SEED_REELS } from './data/seedReels.js';
 import { createReelsRouter } from './routes/reels.js';
 import { createChatRouter } from './routes/chat.js';
+import { createAppealsRouter } from './routes/appeals.js';
 import { createChangeStreamManager } from './changeStream.js';
 
 if (fs.existsSync('.env') && typeof process.loadEnvFile === 'function') {
@@ -111,6 +112,13 @@ export function createAppServer() {
 
   app.use(
     createChatRouter({
+      getIsMongoConnected: () => isMongoConnected,
+      changeStreamManager,
+    })
+  );
+
+  app.use(
+    createAppealsRouter({
       getIsMongoConnected: () => isMongoConnected,
       changeStreamManager,
     })

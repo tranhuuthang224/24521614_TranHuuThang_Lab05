@@ -1,5 +1,34 @@
+# AI & Search Crawler Governance Policy (UIT-S3T Lab 05)
+User-agent: GPTBot
+Allow: /llms.txt
+Allow: /evidence
+Allow: /reels
+Allow: /copilot
+Disallow: /api/v2/auth/
+Disallow: /api/v2/chat/
+Disallow: /api/v2/appeals
+
+User-agent: ClaudeBot
+Allow: /llms.txt
+Allow: /evidence
+Allow: /reels
+Allow: /copilot
+Disallow: /api/v2/auth/
+Disallow: /api/v2/chat/
+Disallow: /api/v2/appeals
+
+User-agent: Google-Extended
+Allow: /llms.txt
+Allow: /evidence
+Allow: /reels
+Allow: /copilot
+Disallow: /api/v2/auth/
+Disallow: /api/v2/chat/
+Disallow: /api/v2/appeals
+
 User-agent: *
 Allow: /
 Allow: /llms.txt
 Disallow: /api/v2/auth/
 Disallow: /api/v2/chat/
+Disallow: /api/v2/appeals

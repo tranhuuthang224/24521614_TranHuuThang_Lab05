@@ -1,29 +1,43 @@
-# Project: UIT-S3T #JusticeForHimassTanVuu Telemetry & Real-Time Appeal System
-# Standard: W3C WebMCP 2026 & Agentic Web Discoverability
+# Project: UIT-S3T Evidence Telemetry & Real-Time Appeal System
+# Purpose: High-frequency 60fps handcam review, Sept 23, 2026 ban archive & dual-interface W3C WebMCP copilot
 
-## Purpose
-Dual-interface evidence archive, 60fps handcam POV reels platform, and multi-room real-time appeal workspace supporting both human users (WCAG 2.2 AA) and browser AI copilots.
+AGENT CONTRACT: Root-level machine-readable directory providing verified API schemas, rate limits, and autonomous execution boundaries for browser AI agents.
 
-## Verified API Endpoints
+## Verified Endpoints
 - GET /api/v2/reels
-  Returns paginated/sorted 60fps handcam telemetry reels (fps, verticalRecoilDeg, syncOffsetMs, endorsements).
+  Fetch paginated/sorted 60fps reels collection with verified telemetry.
+- GET /api/v2/reels/:id/telemetry
+  Sub-second recoil tracking data (fps, badgeState, verticalRecoilDeg, zoneDeltaDeg, syncOffsetMs, Sept 23, 2026 banTimeline).
+- POST /api/v2/reels/:id/signatures
+  Idempotent AppealSignature endpoint ({ reelId, voterHash } compound unique index, atomic $inc, returns HTTP 409 on E11000).
 - PATCH /api/v2/reels/:id/endorse
-  Atomically increments reel petition endorsements using MongoDB $inc.
+  Atomic $inc petition endorsement counter (enforces HTTP 409 duplicate guard when voter identity is supplied).
+- GET /api/v2/appeals
+  Lists staged community appeal drafts with telemetry snapshots.
+- POST /api/v2/appeals
+  Persists a human-approved community appeal payload (consentVerified: true required).
 - GET /api/v2/chat/:roomId/messages
-  Retrieves chronological messages for rooms ("appeal-hub", "tactical-room").
+  Retrieves chronological messages for "appeal-hub" and "tactical-room".
 - POST /api/v2/chat/:roomId/messages
-  Persists a verified support message (requires Authorization: Bearer Firebase ID token).
+  Persists a verified chat message (requires Authorization: Bearer Firebase ID token; HTTP 401 on invalid token).
 
-## Registered Browser WebMCP Tools (navigator.modelContext)
-- searchEvidenceClips [readOnlyHint: true]
-  Parameters: { player?: string, stage?: string }
-  Behavior: Autonomous read-only query across FPS and handcam telemetry evidence clips.
-- sendSupportMessage [readOnlyHint: false]
-  Parameters: { roomId: string, messageContent: string, authorTag?: string }
-  Behavior: Mutating tool; MUST await client.requestUserInteraction() human confirmation before POST.
+## Standardized W3C WebMCP Browser Tools (navigator.modelContext)
+1. queryEvidenceTelemetry [readOnlyHint: true]
+   Input Schema: { reelId: string, zone?: "SEA-SG" | "KR-SEOUL" | "EU-FRA" }
+   Execution: Autonomous read-only inspection (rate-limited to 100 req/min).
+2. compareBanTimeline [readOnlyHint: true]
+   Input Schema: { reelId: string }
+   Execution: Autonomous comparison of Sept 23, 2026 anti-cheat ban records vs 60fps handcam POV (100 req/min).
+3. draftCommunityAppeal [readOnlyHint: false]
+   Input Schema: { reelId: string, player: "Himass" | "TanVuu", roomId?: string, verifiedSummary: string }
+   Execution: Mutating tool; enforces Zod validation, prompt-injection sanitization, and mandatory client.requestUserInteraction() confirmation modal prior to staging.
+4. searchEvidenceClips [readOnlyHint: true]
+   Input Schema: { player?: string, stage?: string }
+5. sendSupportMessage [readOnlyHint: false]
+   Input Schema: { roomId: string, messageContent: string, authorTag?: string }
+   Execution: Mutating tool; requires client.requestUserInteraction() prior to POST.
 
-## Safety & Governance Policies
-- Mutation Restriction: All state-mutating WebMCP tools enforce explicit Human-in-the-Loop consent via client.requestUserInteraction().
-- Read Autonomous: Read-only tools execute autonomously within rate limits (100 req/min).
-- Input Sanitization: Untrusted chat payloads are validated with Zod and stripped of script/control sequences.
-- Zero Silent Writes: Canceled consent prompts throw an explicit user cancellation error with zero backend mutations.
+## Safety Policies
+- Mutation Restriction: All mutation tools (readOnlyHint: false) require explicit client.requestUserInteraction() user consent prior to staging or network writes.
+- Read Autonomous: Read-only tools (readOnlyHint: true) execute autonomously within strict rate limits (100 req/min).
+- Zero Silent Mutations & Injection Defense: Untrusted inputs containing prompt-injection directives or script payloads are rejected before staging.
