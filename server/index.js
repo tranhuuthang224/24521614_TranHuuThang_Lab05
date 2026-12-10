@@ -24,14 +24,32 @@ const distDir = path.resolve(__dirname, '..', 'dist');
 
 export function createAppServer() {
   const app = express();
-  const configuredOrigins = (
-    process.env.CORS_ORIGIN ||
-    'http://localhost:5173,http://localhost:5000,http://127.0.0.1:5173,http://127.0.0.1:5000'
-  )
-    .split(',')
-    .map((o) => o.trim())
+  const normalizeOrigin = (value = '') => value.trim().replace(/\/+$/, '');
+  const configuredOrigins = [
+    ...(
+      process.env.CORS_ORIGIN ||
+      'http://localhost:5173,http://localhost:5000,http://127.0.0.1:5173,http://127.0.0.1:5000'
+    ).split(','),
+    process.env.RENDER_EXTERNAL_URL || '',
+  ]
+    .map(normalizeOrigin)
     .filter(Boolean);
   const allowedOriginSet = new Set(configuredOrigins);
+
+  function isTrustedRequestOrigin(req, rawOrigin) {
+    if (!rawOrigin) return true;
+    const origin = normalizeOrigin(rawOrigin);
+    if (allowedOriginSet.has(origin)) return true;
+
+    const rawHost = String(
+      req.headers['x-forwarded-host'] || req.headers.host || ''
+    )
+      .split(',')[0]
+      .trim();
+    if (!rawHost) return false;
+
+    return origin === `http://${rawHost}` || origin === `https://${rawHost}`;
+  }
 
   // Companion HTTP Security Headers (Prevent MIME sniffing, clickjacking & referrer leaks)
   app.use((req, res, next) => {
@@ -46,13 +64,12 @@ export function createAppServer() {
   });
 
   app.use(
-    cors({
-      origin(origin, callback) {
-        if (!origin || allowedOriginSet.has(origin)) {
-          return callback(null, true);
-        }
-        return callback(new Error('Not allowed by CORS'));
-      },
+    cors((req, callback) => {
+      const origin = req.headers.origin;
+      if (isTrustedRequestOrigin(req, origin)) {
+        return callback(null, { origin: true });
+      }
+      return callback(new Error('Not allowed by CORS'));
     })
   );
   app.use(express.json({ limit: '32kb' }));
@@ -84,12 +101,7 @@ export function createAppServer() {
     }
 
     const origin = req.headers.origin;
-    const hostOriginHttp = req.headers.host ? `http://${req.headers.host}` : '';
-    const hostOriginHttps = req.headers.host ? `https://${req.headers.host}` : '';
-    const isSameHost =
-      origin && (origin === hostOriginHttp || origin === hostOriginHttps);
-
-    if (origin && !allowedOriginSet.has(origin) && !isSameHost) {
+    if (origin && !isTrustedRequestOrigin(req, origin)) {
       socket.end(
         'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nContent-Length: 0\r\n\r\n'
       );

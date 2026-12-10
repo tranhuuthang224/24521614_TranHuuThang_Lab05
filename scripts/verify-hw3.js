@@ -100,12 +100,23 @@ try {
   const port = httpServer.address().port;
   const baseUrl = `http://127.0.0.1:${port}`;
 
-  // Companion HTTP security headers check
-  const healthRes = await fetch(`${baseUrl}/api/health`);
+  // Companion HTTP security headers & same-host CORS check (Render production deploy)
+  const healthRes = await fetch(`${baseUrl}/api/health`, {
+    headers: { Origin: baseUrl },
+  });
   assert(
-    healthRes.headers.get('x-content-type-options') === 'nosniff' &&
+    healthRes.status === 200 &&
+      healthRes.headers.get('x-content-type-options') === 'nosniff' &&
       healthRes.headers.get('x-frame-options') === 'DENY',
-    'Server enforces X-Content-Type-Options: nosniff and X-Frame-Options: DENY'
+    'Server allows same-host Origin and enforces X-Content-Type-Options: nosniff & X-Frame-Options: DENY'
+  );
+
+  const evilCorsRes = await fetch(`${baseUrl}/api/health`, {
+    headers: { Origin: 'https://evil.attacker.example' },
+  });
+  assert(
+    evilCorsRes.status === 403,
+    'Server rejects untrusted cross-site HTTP Origin with HTTP 403'
   );
 
   // Zero-Leak Auth Boundary check on both rooms
